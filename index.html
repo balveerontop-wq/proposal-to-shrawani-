@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sharawani ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff4f81);
+    font-family:Poppins, sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.box{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    width:90%;
+    max-width:550px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(255,255,255,0.35);
+    animation:fadeIn 1s ease;
+}
+
+h1{font-size:34px;}
+p{font-size:18px; line-height:1.6;}
+
+button{
+    padding:12px 28px;
+    font-size:20px;
+    border:none;
+    border-radius:14px;
+    margin:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yesBtn{background:#00ffb3;}
+#noBtn{background:#ff3b5c; position:relative;}
+
+button:hover{transform:scale(1.1);}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:22px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+<h1>Hey Sharawani ❤️</h1>
+
+<p>
+Hi, main <b>Rujul</b> hoon 🙂  
+Aur honestly bolun toh…  
+ye page banana easy tha,  
+lekin tum tak aana kabhi easy nahi tha.
+</p>
+
+<p>
+Chhota sa game khelenge? 😄  
+Puzzle simple hai:
+<br><br>
+<b>Q:</b> Who thinks about you before sleeping?  
+<br>
+A) Rujul  
+B) Rujul  
+C) Obviously Rujul 😌
+</p>
+
+<h1>So… Will you be mine? ❤️</h1>
+
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO</button>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+let box = document.getElementById("box");
+let noCount = 0;
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function moveNo(){
+    noCount++;
+
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.position="absolute";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    let messages = [
+        "Arey yaar 😅 thoda soch lo",
+        "Itna bhi kya bhaav 😶",
+        "Main sach me tumse pyaar karta hoon ❤️",
+        "Life me puzzles hote hain, main unka solution banna chahta hoon",
+        "Tum haste hue aur bhi zyada cute lagti ho 😊",
+        "Bas ek YES se dono khush ho sakte hain",
+        "Promise… kabhi tumhara dil nahi todunga",
+        "Tum special ho, aur hamesha rahogi ❤️"
+    ];
+
+    if(noCount <= messages.length){
+        alert(messages[noCount-1]);
+    }
+}
+
+yesBtn.addEventListener("click", ()=>{
+    setInterval(createHeart, 300);
+
+    box.innerHTML = `
+    <h1>You said YES 🥹❤️</h1>
+    <p>
+    Shayad tumhe idea bhi nahi hai  
+    ki is ek YES ne kya kar diya hai.
+    <br><br>
+    Tumne sirf ek button click nahi kiya,  
+    tumne kisi ke dil ko choose kiya hai.
+    </p>
+
+    <p>
+    Main perfect nahi hoon,  
+    par tumhare liye hamesha real rahunga.  
+    Tumhari problems meri problems hongi,  
+    aur tumhari smile meri jeet.
+    </p>
+
+    <p>
+    Sharawani,  
+    thank you for making me feel chosen.  
+    <br><br>
+    <b>I promise —  
+    har din tumhe thoda aur special feel karwaunga ❤️</b>
+    </p>
+    `;
+});
+
+function createHeart(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+</script>
+
+</body>
+</html>
